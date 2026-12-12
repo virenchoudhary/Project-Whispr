@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Whispr - Anonymous Campus Platform</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <h1>Whispr</h1>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#polls">Polls</a>
+            <a href="#saved">Saved Posts</a>
+        </nav>
+
+        <a href="login.html">
+            <button>Login</button>
+        </a>
+        <a href="signup.html">
+            <button>Signup</button>
+        </a>
+    </header>
+
+    <!-- Main Layout -->
+    <main>
+
+        <!-- Left Sidebar -->
+        <aside>
+            <h3>Categories</h3>
+
+            <ul>
+                <li>Academics</li>
+                <li>Hostel</li>
+                <li>Campus Life</li>
+                <li>Food</li>
+                <li>General</li>
+            </ul>
+        </aside>
+
+        <!-- Discussion Feed -->
+        <section id="home">
+
+            <h2>Campus Discussion Feed</h2>
+
+            <!-- Create Post Form -->
+            <div class="create-post">
+
+                <h3>Create Anonymous Post</h3>
+
+                <form>
+
+                    <textarea placeholder="Share your thoughts anonymously..." required></textarea>
+
+                    <select required>
+                        <option value="">Select Category</option>
+                        <option value="academics">Academics</option>
+                        <option value="hostel">Hostel</option>
+                        <option value="campus">Campus Life</option>
+                        <option value="food">Food</option>
+                        <option value="general">General</option>
+                    </select>
+
+                    <button type="submit">Publish Post</button>
+
+                </form>
+
+            </div>
+
+            <!-- Sample Post -->
+            <div class="post-card">
+
+                <p class="category">Academics</p>
+
+                <h3>How difficult is the upcoming examination?</h3>
+
+                <p>
+                    What topics should we focus on for the upcoming examination?
+                </p>
+
+                <div class="post-actions">
+                    <button>Upvote</button>
+                    <button>Downvote</button>
+                    <button>Comment</button>
+                    <button>Save</button>
+                </div>
+                <div class="comment-section">
+                    <h4>Comments</h4>
+                    <form>
+                        <input type="text" placeholder="Write a comment...">
+                        <button type="submit">Comment</button>
+                    </form>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Right Sidebar -->
+        <aside>
+
+            <div id="polls">
+
+                <h3>Campus Poll</h3>
+
+                <form>
+
+                    <p>Which is your favourite campus food?</p>
+
+                    <label>
+                        <input type="radio" name="food">
+                        Pizza
+                    </label>
+
+                    <br>
+
+                    <label>
+                        <input type="radio" name="food">
+                        Burger
+                    </label>
+
+                    <br>
+
+                    <label>
+                        <input type="radio" name="food">
+                        Sandwich
+                    </label>
+
+                    <br>
+
+                    <button type="submit">Vote</button>
+
+                </form>
+
+            </div>
+            <div class="create-poll">
+                <h3>Create your own poll</h3>
+                <form>
+                    <input type="text" placeholder="Enter your question" required>
+                    <input type="text" placeholder="Option 1" required>
+                    <input type="text" placeholder="Option 2" required>
+                    <button type="submit">Create Poll</button>
+                </form>
+            </div>
+
+        </aside>
+
+    </main>
+
+    <!-- Saved Posts -->
+    <section id="saved">
+        <h2>Saved Posts</h2>
+        <p>Your saved discussions will appear here.</p>
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

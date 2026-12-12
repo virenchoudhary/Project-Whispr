@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>W-practice</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(11, 9, 40, 0.90);
+            backdrop-filter: blur(12px);
+            padding: 15px 30px;
+            border-bottom: 1px solid rgba(185, 149, 255, 0.25);
+
+        }
+
+        .logo {
+            color: white;
+            font-size: 26px;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 60px;
+        }
+
+        .nav-links a {
+            color: #F5F0FF;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 9px 16px;
+            border-radius: 7px;
+            transition: 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            background-color: #7138C9;
+            color: white;
+            border-style: groove;
+        }
+
+        body {
+            background-image: url(back.png);
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        .add-buttons {
+            position: absolute;
+            top: 63%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .add-buttons a {
+            text-decoration: none;
+            padding: 13px 35px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .login-btn {
+            background: #7138C9;
+            color: white;
+        }
+
+        .signup-btn {
+            border: 2px solid #B995FF;
+            color: white;
+        }
+
+        .add-buttons a:hover {
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href="#" class="logo">Whispr.</a>
+        <ul class="nav-links">
+            <li><a href="login.html">Login</a></li>
+            <li><a href="signup.html">Signup</a></li>
+        </ul>
+    </nav>
+    <div class="add-buttons">
+        <a href="login.html" class="login-btn">Login</a>
+        <a href="signup.html" class="signup-btn">Signup</a>
+    </div>
+</body>
+
+</html>
