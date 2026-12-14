@@ -1,0 +1,146 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    background-image: linear-gradient(rgba(9, 8, 45, 0.50),
+            rgba(9, 8, 45, 0.72)), url(back1.png);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+    color: white;
+}
+
+.login-container {
+    width: 90%;
+    max-width: 420px;
+    padding: 40px 35px;
+    background: rgba(15, 12, 65, 0.78);
+    border: 1px solid rgba(185, 149, 255, 0.4);
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    text-align: center;
+}
+
+.login-container h1 {
+    font-size: 42px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #B995FF;
+    margin-bottom: 10px;
+    text-shadow: 0 0 15px rgba(185, 149, 255, 0.5);
+}
+
+.login-container>p {
+    font-size: 14px;
+    color: #D5CCF5;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+#loginform h2 {
+    font-size: 24px;
+    color: white;
+    margin-bottom: 25px;
+}
+
+#loginform label {
+    display: block;
+    text-align: left;
+    font-size: 14px;
+    font-weight: bold;
+    color: #E2D9FF;
+    margin-bottom: 8px;
+}
+
+#loginform input {
+    width: 100%;
+    padding: 14px 15px;
+    margin-bottom: 22px;
+    border: 1px solid rgba(185, 149, 255, 0.4);
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: white;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s ease;
+}
+#loginform input:focus {
+    border-color: #B995FF;
+    background-color: rgba(255, 255, 255, 0.13);
+    box-shadow: 0 0 10px rgba(185, 149, 255, 0.3);
+}
+
+#loginform input::placeholder {
+    color: #BDB4D9;
+}
+
+#loginform button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 5px;
+    border: none;
+    border-radius: 10px;
+    background-color: #500fd3e0;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#loginform button:hover {
+    transform: translate(-2px);
+    box-shadow: 0 8px 20px rgba(113, 56, 201, 0.4);
+}
+
+.login-container>p:last-of-type {
+    margin-top: 25px;
+    margin-bottom: 0;
+    font-size: 14px;
+    color: #D5CCF5;
+}
+
+.login-container a {
+    color: #B995FF;
+    font-weight: bold;
+    text-decoration: none;
+    margin-left: 5px;
+    transition: 0.3s ease;
+}
+
+.login-container a:hover {
+    color: white;
+    text-decoration: underline;
+}
+@media (max-width: 480px) {
+
+    body {
+        padding: 20px;
+        background-attachment: scroll;
+    }
+
+    .login-container {
+        width: 100%;
+        padding: 30px 22px;
+    }
+
+    .login-container h1 {
+        font-size: 34px;
+    }
+
+    #loginform h2 {
+        font-size: 21px;
+    }
+
+}

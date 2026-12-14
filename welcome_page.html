@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>W-practice</title>
+    <title>Welcome-Whispr</title>
     <style>
         * {
             margin: 0;
@@ -16,7 +16,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background-color: rgba(11, 9, 40, 0.90);
+            background-color: rgba(9, 8, 45, 0.85);
             backdrop-filter: blur(12px);
             padding: 15px 30px;
             border-bottom: 1px solid rgba(185, 149, 255, 0.25);
@@ -24,10 +24,17 @@
         }
 
         .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
             color: white;
             font-size: 26px;
             font-weight: bold;
             text-decoration: none;
+        }
+        .logo img{
+            height: 40px;
+            width:auto;
         }
 
         .nav-links {
@@ -58,13 +65,14 @@
             background-repeat: no-repeat;
             background-attachment: fixed;
             min-height: 100vh;
+            font-family: Arial, sans-serif;
         }
 
         .add-buttons {
             position: absolute;
             top: 63%;
             left: 50%;
-            transform: translate(-50%,-50%);
+            transform: translate(-50%, -50%);
             display: flex;
             justify-content: center;
             gap: 25px;
@@ -93,12 +101,63 @@
         .add-buttons a:hover {
             transform: translateY(-3px);
         }
+
+@media (max-width: 480px) {
+    body {
+        min-height: 100vh;
+        background-size: cover;
+        background-position: center;
+        background-attachment: scroll;
+    }
+    .navbar {
+        padding: 12px 15px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    .logo {
+        font-size: 21px;
+        gap: 6px;
+    }
+    .logo img {
+        height: 32px;
+    }
+    .nav-links {
+        gap: 8px;
+    }
+    .nav-links a {
+        font-size: 14px;
+        padding: 7px 10px;
+    }
+    .add-buttons {
+        top: 63%;
+        left: 50%;
+        width: 100%;
+        gap: 12px;
+        margin-top: 15px;
+        padding: 0 15px;
+    }
+    .add-buttons a {
+        padding: 11px 23px;
+        font-size: 15px;
+        text-align: center;
+    }
+    .login-btn {
+        border-radius: 25px;
+    }
+    .signup-btn {
+        border-radius: 25px;
+    }
+}
+
     </style>
 </head>
 
 <body>
     <nav class="navbar">
-        <a href="#" class="logo">Whispr.</a>
+        <a href="#" class="logo">
+            <img src="whispr-icon.svg"alt="Whispr">
+            <span>Whispr.</span>
+        </a>
         <ul class="nav-links">
             <li><a href="login.html">Login</a></li>
             <li><a href="signup.html">Signup</a></li>
