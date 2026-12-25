@@ -486,3 +486,256 @@ main>aside ul li:hover {
 .comment-section button:hover {
     background-color: #5925a8;
 }
+
+
+/* Remove Saved Button */
+#savedPostsList .post-card > button {
+    background-color: #FCE8E6;
+    color: #C0392B;
+    border: 1px solid #F5B7B1;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+    transition: all 0.3s ease;
+}
+#savedPostsList .post-card > button:hover {
+    background-color: #C0392B;
+    color: #FFFFFF;
+    border-color: #C0392B;
+    transform: translateY(-2px);
+}
+#savedPostsList .post-card > button:active {
+    transform: scale(0.97);
+}
+
+/* Poll Card Styling */
+
+.poll-card {
+    background: #FAF8FE;
+    border: 1px solid #E8E0F5;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.poll-card h4 {
+    color: #39216B;
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.poll-card .vote-form label {
+    display: block;
+    margin-bottom: 12px;
+    color: #655779;
+}
+
+.poll-card .vote-form input[type="radio"] {
+    accent-color: #7138C9;
+    margin-right: 7px;
+}
+
+.poll-card .vote-form button {
+    margin-top: 10px;
+}
+
+/* Poll Results */
+
+.poll-results {
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid #E8E0F5;
+}
+
+.poll-result-item {
+    color: #39216B;
+    font-size: 13px;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+/* Poll Options Container */
+#pollOptionsContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* Add Option Button */
+#createPollForm #addOptionButton {
+    width: 100%;
+    padding: 11px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    background: #F0E9FC;
+    color: #7138C9;
+    border: 1px dashed #9B68F0;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* Add Option Hover */
+#createPollForm #addOptionButton:hover {
+    background: #7138C9;
+    color: white;
+    border-style: solid;
+}
+
+/* Remove Option Button */
+.remove-option {
+    width: auto;
+    padding: 7px 12px;
+    margin: 0 0 10px;
+    background: #FCE8E6;
+    color: #C0392B;
+    border: 1px solid #F5B7B1;
+    border-radius: 7px;
+    cursor: pointer;
+}
+/* Remove Option Hover */
+.remove-option:hover {
+    background: #C0392B;
+    color: white;
+}
+
+/* Individual Poll Option Row */
+.option-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    width: 100%;
+}
+
+/* Poll Option Input */
+.option-row .poll-option {
+    flex: 1;
+    min-width: 0;
+    height: 45px;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+/* Remove Option Button */
+.option-row .remove-option {
+    width: 65px;
+    min-width: 65px;
+    height: 45px;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0 5px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #FCE8E6;
+    color: #C0392B;
+
+    border: 1px solid #F5B7B1;
+    border-radius: 8px;
+
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+/* Hover Effect */
+.option-row .remove-option:hover {
+    background: #C0392B;
+    color: white;
+}
+
+/* Delete Post Button */
+.delete-post-btn {
+    background-color: #FCE8E6;
+    color: #C0392B;
+    border: 1px solid #F5B7B1;
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.delete-post-btn:hover {
+    background-color: #C0392B;
+    color: white;
+}
+
+
+/* Search and Filter Section */
+.search-filter-section {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+/* Search Textbox */
+#searchInput {
+    flex: 1;
+    min-width: 0;
+    height: 45px;
+    padding: 0 15px;
+    background-color: #F8F6FF;
+    color: #333;
+    border: 1px solid #B8A9D8;
+    border-radius: 10px;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.3s ease;
+}
+
+/* Search Placeholder */
+#searchInput::placeholder {
+    color: #9990B5;
+}
+
+/* Search Textbox Focus */
+#searchInput:focus {
+    border-color: #8065B5;
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(128, 101, 181, 0.15);
+}
+
+/* Category Dropdown */
+#categoryFilter {
+    width: 180px;
+    min-width: 150px;
+    height: 45px;
+    padding: 0 12px;
+    background-color: #F8F6FF;
+    color: #514477;
+    border: 1px solid #B8A9D8;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.3s ease;
+}
+
+/* Category Dropdown Focus */
+#categoryFilter:focus {
+    border-color: #8065B5;
+    background-color: #FFFFFF;
+    box-shadow: 0 0 0 3px rgba(128, 101, 181, 0.15);
+}
+
+/* Category Dropdown Hover */
+#categoryFilter:hover {
+    border-color: #9B85C5;
+}

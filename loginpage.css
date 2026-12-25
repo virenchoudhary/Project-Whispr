@@ -123,24 +123,3 @@ body {
     color: white;
     text-decoration: underline;
 }
-@media (max-width: 480px) {
-
-    body {
-        padding: 20px;
-        background-attachment: scroll;
-    }
-
-    .login-container {
-        width: 100%;
-        padding: 30px 22px;
-    }
-
-    .login-container h1 {
-        font-size: 34px;
-    }
-
-    #loginform h2 {
-        font-size: 21px;
-    }
-
-}

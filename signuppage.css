@@ -131,26 +131,3 @@ body {
     color: white;
     text-decoration: underline;
 }
-
-@media (max-width: 480px) {
-    body {
-        padding: 20px 12px;
-        background-attachment: scroll;
-    }
-    .signup-container {
-        width: 100%;
-        padding: 28px 20px;
-    }
-    .signup-container h1 {
-        font-size: 34px;
-    }
-    #signupForm h2 {
-        font-size: 21px;
-    }
-    #signupForm input {
-        padding: 12px;
-    }
-    #signupForm button {
-        font-size: 16px;
-    }
-}

@@ -15,7 +15,7 @@
     <!-- Navigation Bar -->
     <header>
         <a href="#" class="logo">
-            <img src="whispr-icon.svg"alt="Whispr">
+            <img src="whispr-icon.svg" alt="Whispr">
             <span>Whispr.</span>
         </a>
 
@@ -23,10 +23,10 @@
             <a href="#home">Home</a>
             <a href="#polls">Polls</a>
             <a href="#saved">Saved Posts</a>
-            <a href="#logout" class="logout">Log Out</a>
+            <a href="#" id="logoutBtn" class="logout">Log Out</a>
         </nav>
 
-        
+
     </header>
 
     <!-- Main Layout -->
@@ -36,18 +36,34 @@
         <aside>
             <h3>Categories</h3>
 
-            <ul>
-                <li>Academics</li>
-                <li>Hostel</li>
-                <li>Campus Life</li>
-                <li>Food</li>
-                <li>General</li>
+            <ul id="sidebarCategories">
+                <li class="active" data-category="all">All Posts</li>
+                <li data-category="academics">Academics</li>
+                <li data-category="hostel">Hostel</li>
+                <li data-category="campus">Campus</li>
+                <li data-category="food">Food</li>
+                <li data-category="general">General</li>
             </ul>
         </aside>
 
         <!-- Discussion Feed -->
         <section id="home">
 
+            <!-- Search and Filter Section -->
+            <div class="search-filter-section">
+
+                <input type="text" id="searchInput" placeholder="Search posts...">
+
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="academics">Academics</option>
+                    <option value="hostel">Hostel</option>
+                    <option value="campus">Campus</option>
+                    <option value="food">Food</option>
+                    <option value="general">General</option>
+                </select>
+
+            </div>
             <h2>Campus Discussion Feed</h2>
 
             <!-- Create Post Form -->
@@ -63,7 +79,7 @@
                         <option value="">Select Category</option>
                         <option value="academics">Academics</option>
                         <option value="hostel">Hostel</option>
-                        <option value="campus">Campus Life</option>
+                        <option value="campus">Campus</option>
                         <option value="food">Food</option>
                         <option value="general">General</option>
                     </select>
@@ -88,7 +104,6 @@
                 <div class="post-actions">
                     <button type="button">Upvote</button>
                     <button type="button">Downvote</button>
-                    <button type="button">Comment</button>
                     <button type="button">Save</button>
                 </div>
                 <div class="comment-section">
@@ -110,43 +125,26 @@
             <div id="polls">
 
                 <h3>Campus Poll</h3>
-
-                <form>
-
-                    <p>Which is your favourite campus food?</p>
-
-                    <label>
-                        <input type="radio" name="food">
-                        Pizza
-                    </label>
-
-                    <br>
-
-                    <label>
-                        <input type="radio" name="food">
-                        Burger
-                    </label>
-
-                    <br>
-
-                    <label>
-                        <input type="radio" name="food">
-                        Sandwich
-                    </label>
-
-                    <br>
-
-                    <button type="submit">Vote</button>
-
-                </form>
+                <div id="pollList"></div>
 
             </div>
+
             <div class="create-poll">
                 <h3>Create your own poll</h3>
-                <form>
-                    <input type="text" placeholder="Enter your question" required>
-                    <input type="text" placeholder="Option 1" required>
-                    <input type="text" placeholder="Option 2" required>
+                <form id="createPollForm">
+                    <input type="text" id="pollQuestion" placeholder="Enter your question" required>
+
+                    <div id="pollOptionsContainer">
+                        <div class="option-row">
+                            <input type="text" class="poll-option" placeholder="Option 1" required>
+                        </div>
+                        <div class="option-row">
+                            <input type="text" class="poll-option" placeholder="Option 2" required>
+                        </div>
+
+                    </div>
+
+                    <button id="addOptionButton" type="button">+ Add Option</button>
                     <button type="submit">Create Poll</button>
                 </form>
             </div>
@@ -158,11 +156,12 @@
     <!-- Saved Posts -->
     <section id="saved">
         <h2>Saved Posts</h2>
-        <p>Your saved discussions will appear here.</p>
+        <p id="emptySavedMessage">Your saved discussions will appear here.</p>
+        <div id="savedPostsList"></div>
     </section>
 
-    <script src="script.js"></script>
-
+    <script type="module" src="script.js"></script>
+    <!-- <script type="module" src="firebase.js"></script> -->
 </body>
 
 </html>
