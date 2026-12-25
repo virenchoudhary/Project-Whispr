@@ -1,14 +1,18 @@
+
 // Get the auth object from firebase.js
 import { auth } from "./firebase.js";
 
-// Get the Firebase login function
-import { signInWithEmailAndPassword } from
-    "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+// Get Firebase authentication functions
+import {
+    signInWithEmailAndPassword,
+    sendPasswordResetEmail
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
-// Find the login form (your id is all lowercase: "loginform")
+
+// Find the login form
 const loginForm = document.getElementById("loginform");
 
-// Run this when the Login button submits the form
+// Run when the Login button is clicked
 loginForm.addEventListener("submit", async function (event) {
 
     // Stop the page from reloading
@@ -19,20 +23,59 @@ loginForm.addEventListener("submit", async function (event) {
     const password = document.getElementById("password").value;
 
     try {
-        // Ask Firebase to check the email and password
+
+        // Ask Firebase to check email and password
         await signInWithEmailAndPassword(auth, email, password);
 
-        // This line runs only if login worked
+        // Redirect after successful login
         window.location.href = "index.html";
 
     } catch (error) {
-        // Wrong email or password
+
+        // Handle login errors
         if (error.code === "auth/invalid-credential") {
             alert("Incorrect email or password.");
+
         } else if (error.code === "auth/too-many-requests") {
             alert("Too many attempts. Please try again later.");
+
         } else {
             alert("Login failed: " + error.message);
         }
     }
+
+});
+
+// Find the Forgot Password link
+const forgotPassword = document.getElementById("forgotPassword");
+
+// Run when Forgot Password is clicked
+forgotPassword.addEventListener("click", async function (event) {
+
+    // Stop the link from navigating
+    event.preventDefault();
+
+    // Get the entered email
+    const email = document.getElementById("email").value.trim();
+
+    // Check if email is empty
+    if (email === "") {
+        alert("Please enter your registered email address.");
+        return;
+    }
+
+    try {
+
+        // Send password reset email
+        await sendPasswordResetEmail(auth, email);
+
+        alert("Password reset link sent! Please check your email.");
+
+    } catch (error) {
+
+        console.error("Password reset error:", error.code);
+
+        alert("Unable to send password reset email. Please check your email and try again.");
+    }
+
 });

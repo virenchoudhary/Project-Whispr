@@ -123,3 +123,17 @@ body {
     color: white;
     text-decoration: underline;
 }
+#forgotPassword {
+    display: block;
+    text-align: right;
+    margin: 8px 0 15px;
+    color: #6c63ff;
+    font-size: 14px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+#forgotPassword:hover {
+    color: #4b43c7;
+    text-decoration: underline;
+}
