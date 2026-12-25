@@ -31,6 +31,7 @@ postForm.addEventListener("submit", function (event) {
     postCard.appendChild(heading);
     postCard.appendChild(description);
 
+    setupVoteCard(postCard);
 
     const firstPost = document.querySelector("#home .post-card");
     if (firstPost) {
@@ -44,3 +45,114 @@ postForm.addEventListener("submit", function (event) {
     alert("Your anonymous post has been published!");
 });
 
+// voting count
+function setupVoteCard(postCard) {
+    let actions = postCard.querySelector(".post-actions");
+    if (!actions) {
+        actions = document.createElement("div");
+        actions.className = "post-actions";
+        const upvoteButton = document.createElement("button");
+        upvoteButton.type = "button";
+        const downvoteButton = document.createElement("button");
+        downvoteButton.type = "button";
+
+        actions.appendChild(upvoteButton);
+        actions.appendChild(downvoteButton);
+        postCard.appendChild(actions);
+    }
+
+    const buttons = actions.querySelectorAll("button");
+    const upvoteButton = buttons[0];
+    const downvoteButton = buttons[1];
+
+    if (postCard.dataset.upvotes === undefined) {
+        postCard.dataset.upvotes = "0";
+    }
+    if (postCard.dataset.downvotes === undefined) {
+        postCard.dataset.downvotes = "0";
+    }
+    if (postCard.dataset.myVote === undefined) {
+        postCard.dataset.myVote = "0";
+    }
+
+    upvoteButton.type = "button";
+    downvoteButton.type = "button";
+    upvoteButton.textContent = "Upvote " + postCard.dataset.upvotes;
+    downvoteButton.textContent = "Downvote " + postCard.dataset.downvotes;
+
+    upvoteButton.classList.toggle(
+        "selected",
+        postCard.dataset.myVote === "1"
+    );
+    downvoteButton.classList.toggle(
+        "selected",
+        postCard.dataset.myVote === "-1"
+    );
+}
+document.querySelectorAll("#home .post-card").forEach(setupVoteCard);
+
+document.getElementById("home").addEventListener("click", function (event){
+    const button = event.target.closest("button");
+    if (!button) return;
+
+    const actions = button.closest(".post-actions");
+    if (!actions) return;
+
+    const postCard = button.closest(".post-card")
+    if (!postCard) return;
+
+    const buttons = actions.querySelectorAll("button");
+    const upvoteButton = buttons[0];
+    const downvoteButton = buttons[1];
+
+    let newVote;
+    if (button === upvoteButton) {
+        newVote = 1;
+    }
+    else if (button === downvoteButton) {
+        newVote = -1;
+    }
+    else {
+        return;
+    }
+
+    let previousVote = Number(postCard.dataset.myVote);
+    let upvotes = Number(postCard.dataset.upvotes);
+    let downvotes = Number(postCard.dataset.downvotes);
+
+    if (previousVote === 1) {
+        upvotes--;
+    }
+    else if (previousVote === -1) {
+        downvotes--;
+    }
+
+    if (previousVote === newVote) {
+        postCard.dataset.myVote = "0";
+    }
+    else {
+        postCard.dataset.myVote = String(newVote);
+        if (newVote === 1) {
+            upvotes++;
+        }
+        else {
+            downvotes++;
+        }
+    }
+
+    postCard.dataset.upvotes = String(upvotes);
+    postCard.dataset.downvotes = String(downvotes);
+
+    upvoteButton.textContent = "Upvote " + upvotes;
+    downvoteButton.textContent = "Downvote " + downvotes;
+
+    upvoteButton.classList.toggle(
+        "selected",
+        postCard.dataset.myVote === "1"
+    );
+    downvoteButton.classList.toggle(
+        "selected",
+        postCard.dataset.myVote === "-1"
+    );
+
+});
