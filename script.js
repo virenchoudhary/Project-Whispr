@@ -2,6 +2,7 @@ const postForm = document.getElementById("createPostForm");
 const postContent = document.getElementById("postContent");
 const postCategory = document.getElementById("postCategory");
 
+//js code for anonymous post
 postForm.addEventListener("submit", function (event) {
     event.preventDefault();
     const content = postContent.value.trim();
@@ -30,8 +31,8 @@ postForm.addEventListener("submit", function (event) {
     postCard.appendChild(category);
     postCard.appendChild(heading);
     postCard.appendChild(description);
-
     setupVoteCard(postCard);
+    setupCommentSection(postCard);
 
     const firstPost = document.querySelector("#home .post-card");
     if (firstPost) {
@@ -45,7 +46,7 @@ postForm.addEventListener("submit", function (event) {
     alert("Your anonymous post has been published!");
 });
 
-// voting count
+// js code for voting count
 function setupVoteCard(postCard) {
     let actions = postCard.querySelector(".post-actions");
     if (!actions) {
@@ -91,7 +92,7 @@ function setupVoteCard(postCard) {
 }
 document.querySelectorAll("#home .post-card").forEach(setupVoteCard);
 
-document.getElementById("home").addEventListener("click", function (event){
+document.getElementById("home").addEventListener("click", function (event) {
     const button = event.target.closest("button");
     if (!button) return;
 
@@ -156,3 +157,84 @@ document.getElementById("home").addEventListener("click", function (event){
     );
 
 });
+
+//js code for comments
+
+function setupCommentSection(postCard) {
+    let commentSection = postCard.querySelector(".comment-section");
+
+    if (!commentSection) {
+        commentSection = document.createElement("div");
+        commentSection.className = "comment-section";
+        const heading = document.createElement("h4");
+        heading.textContent = "Comments";
+        commentSection.appendChild(heading);
+        postCard.appendChild(commentSection);
+    }
+
+    let commentList = commentSection.querySelector(".comment-list");
+    if (!commentList) {
+        commentList = document.createElement("div");
+        commentList.className = "comment-list";
+        commentSection.appendChild(commentList);
+    }
+    let commentForm = commentSection.querySelector("form");
+    if (!commentForm) {
+        commentForm = document.createElement("form");
+        const input = document.createElement("input");
+        input.type = "text";
+        input.placeholder = "Write a comment...";
+        input.required = true;
+
+        const button = document.createElement("button");
+        button.type = "submit";
+        button.textContent = "Comment";
+
+        commentForm.appendChild(input);
+        commentForm.appendChild(button);
+        commentSection.appendChild(commentForm);
+    }
+    commentSection.insertBefore(commentList,commentForm);
+}
+
+document.querySelectorAll("#home .post-card").forEach(
+    setupCommentSection
+);
+
+document.getElementById("home").addEventListener(
+    "submit",
+    function (event) {
+        const commentForm = event.target;
+        if (!commentForm.closest(".comment-section")) {
+            return;
+        }
+        event.preventDefault();
+        const postCard = commentForm.closest(".post-card");
+        if (!postCard) return;
+
+        const commentInput = commentForm.querySelector("input");
+        const commentText = commentInput.value.trim();
+
+        if (commentText === "") {
+            alert("please write a comment first!");
+            return;
+        }
+
+        const commentList = postCard.querySelector(".comment-list");
+        const commentCard = document.createElement("div");
+        commentCard.className = "comment-card";
+
+        const anonymousName = document.createElement("strong");
+        anonymousName.textContent = "Anonymous Student";
+
+        const comment = document.createElement("p");
+        comment.textContent = commentText;
+
+        commentCard.appendChild(anonymousName);
+        commentCard.appendChild(comment);
+
+        commentList.appendChild(commentCard);
+
+        commentForm.reset();
+    }
+);
