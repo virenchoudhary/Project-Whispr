@@ -5,7 +5,8 @@ import { auth } from "./firebase.js";
 // Get Firebase authentication functions
 import {
     signInWithEmailAndPassword,
-    sendPasswordResetEmail
+    sendPasswordResetEmail,
+    signOut
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 
@@ -23,13 +24,20 @@ loginForm.addEventListener("submit", async function (event) {
     const password = document.getElementById("password").value;
 
     try {
+        // Ask Firebase to log in the user
+        const userCredential =
+            await signInWithEmailAndPassword(auth, email, password);
 
-        // Ask Firebase to check email and password
-        await signInWithEmailAndPassword(auth, email, password);
+        // Get the logged-in user
+        const user = userCredential.user;
 
-        // Redirect after successful login
+        // Check whether email is verified
+        if (!user.emailVerified) {
+            alert("Please verify your email before accessing Whispr. Check your inbox.");
+            await signOut(auth);
+            return;
+        }
         window.location.href = "index.html";
-
     } catch (error) {
 
         // Handle login errors

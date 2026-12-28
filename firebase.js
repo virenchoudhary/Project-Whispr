@@ -1,4 +1,3 @@
-// Import Firebase functions
 import { initializeApp } from
     "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
@@ -8,8 +7,6 @@ import { getAuth } from
 import { getFirestore } from
     "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-
-// Your Firebase configuration
 const firebaseConfig = {
     apiKey: "AIzaSyBb2xlIjvIMbL372S_11JvY7AeQs-Nnjwg",
     authDomain: "whispr-18615.firebaseapp.com",
@@ -20,16 +17,12 @@ const firebaseConfig = {
     measurementId: "G-RW78PQ3LJK"
 };
 
-
 // Initialize Firebase
 const app = initializeApp(firebaseConfig);
-
 
 // Initialize Authentication
 export const auth = getAuth(app);
 
-
 // Initialize Firestore
 export const db = getFirestore(app);
-
 console.log("Firebase connected successfully!");

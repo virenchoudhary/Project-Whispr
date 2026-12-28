@@ -1,50 +1,117 @@
+import { auth, db } from "./firebase.js";
+
+import {
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+    collection,
+    addDoc,
+    getDocs,
+    query,
+    orderBy,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+// Check the user's authentication status
+onAuthStateChanged(auth, async function (user) {
+
+    if (!user) {
+        window.location.replace("login.html");
+        return;
+    }
+    // Refresh the user's verification status
+    await user.reload();
+
+    if (!user.emailVerified) {
+
+        await signOut(auth);
+        alert("Please verify your email before accessing Whispr.");
+        window.location.replace("login.html");
+        return;
+
+    }
+    // Load saved posts after authentication
+    await loadPosts();
+});
+
 
 const postForm = document.getElementById("createPostForm");
 const postContent = document.getElementById("postContent");
 const postCategory = document.getElementById("postCategory");
 
-//js code for anonymous post
-postForm.addEventListener("submit", function (event) {
+// Create and save anonymous posts in Firestore
+
+postForm.addEventListener("submit", async function (event) {
+
     event.preventDefault();
+
     const content = postContent.value.trim();
     const categoryValue = postCategory.value;
-    const categoryText = postCategory.options[postCategory.selectedIndex].text;
-
 
     if (content === "" || categoryValue === "") {
-        alert("Please enter your post and select a category");
+        alert("Please enter your post and select a category.");
         return;
     }
 
-    const postCard = document.createElement("div");
-    postCard.className = "post-card";
+    const user = auth.currentUser;
 
-    const category = document.createElement("p");
-    category.classList.add("category");
-    category.textContent = categoryValue;
-
-    const heading = document.createElement("h3");
-    heading.textContent = "Anonymous Discussion";
-
-    const description = document.createElement("p");
-    description.textContent = content;
-
-    postCard.appendChild(category);
-    postCard.appendChild(heading);
-    postCard.appendChild(description);
-    setupVoteCard(postCard);
-    setupCommentSection(postCard);
-
-    const firstPost = document.querySelector("#home .post-card");
-    if (firstPost) {
-        firstPost.before(postCard);
-    }
-    else {
-        document.getElementById("home").appendChild(postCard);
+    if (!user || !user.emailVerified) {
+        alert("Please log in with a verified email first.");
+        return;
     }
 
-    postForm.reset();
-    alert("Your anonymous post has been published!");
+    try {
+
+        // Save post in Firestore
+        const docRef = await addDoc(collection(db, "posts"), {
+
+            content: content,
+            category: categoryValue,
+            authorId: user.uid,
+            createdAt: serverTimestamp()
+
+        });
+
+        // Create post card after successful saving
+        const postCard = document.createElement("div");
+
+        postCard.className = "post-card";
+        postCard.dataset.postId = docRef.id;
+
+        const category = document.createElement("p");
+        category.classList.add("category");
+        category.textContent = categoryValue;
+
+        const heading = document.createElement("h3");
+        heading.textContent = "Anonymous Discussion";
+
+        const description = document.createElement("p");
+        description.textContent = content;
+
+        postCard.appendChild(category);
+        postCard.appendChild(heading);
+        postCard.appendChild(description);
+
+        setupVoteCard(postCard);
+        setupCommentSection(postCard);
+
+        const firstPost = document.querySelector("#home .post-card");
+
+        if (firstPost) {
+            firstPost.before(postCard);
+        } else {
+            document.getElementById("home").appendChild(postCard);
+        }
+
+        postForm.reset();
+        alert("Your anonymous post has been published!");
+
+    } catch (error) {
+        console.error("Post creation error:", error);
+        alert("Unable to publish your post. Please try again.");
+    }
+
 });
 
 // js code for voting count
@@ -286,6 +353,60 @@ function setupCommentSection(postCard) {
 document.querySelectorAll("#home .post-card").forEach(
     setupCommentSection
 );
+
+// Load posts from Firestore
+
+async function loadPosts() {
+
+    try {
+        const postsQuery = query(
+            collection(db, "posts"),
+            orderBy("createdAt", "desc")
+        );
+
+        const querySnapshot = await getDocs(postsQuery);
+        const home = document.getElementById("home");
+        // Remove previously displayed post cards
+        home.querySelectorAll(".post-card").forEach(function (card) {
+            card.remove();
+        });
+
+        // Display posts from Firestore
+        querySnapshot.forEach(function (documentSnapshot) {
+
+            const post = documentSnapshot.data();
+
+            const postCard = document.createElement("div");
+
+            postCard.className = "post-card";
+            postCard.dataset.postId = documentSnapshot.id;
+
+            const category = document.createElement("p");
+            category.className = "category";
+            category.textContent = post.category;
+
+            const heading = document.createElement("h3");
+            heading.textContent = "Anonymous Discussion";
+
+            const description = document.createElement("p");
+            description.textContent = post.content;
+
+            postCard.appendChild(category);
+            postCard.appendChild(heading);
+            postCard.appendChild(description);
+
+            setupVoteCard(postCard);
+            setupCommentSection(postCard);
+
+            home.appendChild(postCard);
+
+        });
+
+    } catch (error) {
+        console.error("Error loading posts:", error);
+        alert("Unable to load posts from Firestore.");
+    }
+}
 
 document.getElementById("home").addEventListener(
     "submit",
@@ -632,12 +753,6 @@ sidebarCategories.addEventListener("click", function (event) {
     }
 
 });
-
-
-import { auth } from "./firebase.js";
-
-import { signOut } from
-    "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 // Find the logout link
 const logoutBtn = document.getElementById("logoutBtn");
